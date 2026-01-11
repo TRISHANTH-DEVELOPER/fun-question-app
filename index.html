@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fun Question App</title>
+
+    <!-- CSS INSIDE HTML -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .app {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #f1f1f1;
+        }
+
+        .options button:hover {
+            background: #ddd;
+        }
+
+        #result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #nextBtn {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+    <h1>🤔 Fun Question</h1>
+    <p id="question">Loading...</p>
+
+    <div class="options">
+        <button onclick="checkAnswer(0)"></button>
+        <button onclick="checkAnswer(1)"></button>
+        <button onclick="checkAnswer(2)"></button>
+        <button onclick="checkAnswer(3)"></button>
+    </div>
+
+    <p id="result"></p>
+    <button id="nextBtn" onclick="nextQuestion()">Next ➡️</button>
+</div>
+
+<!-- JAVASCRIPT INSIDE HTML -->
+<script>
+    const questions = [
+        {
+            q: "What comes next? 2, 4, 8, 16, ?",
+            options: ["18", "24", "32", "30"],
+            answer: 2
+        },
+        {
+            q: "Which one is NOT a fruit?",
+            options: ["Apple", "Banana", "Carrot", "Mango"],
+            answer: 2
+        },
+        {
+            q: "What has keys but can’t open locks?",
+            options: ["Map", "Keyboard", "Door", "Clock"],
+            answer: 1
+        },
+        {
+            q: "If you drop me, I break. What am I?",
+            options: ["Glass", "Egg", "Promise", "Phone"],
+            answer: 2
+        }
+    ];
+
+    let current = 0;
+
+    const questionEl = document.getElementById("question");
+    const buttons = document.querySelectorAll(".options button");
+    const resultEl = document.getElementById("result");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function loadQuestion() {
+        const q = questions[current];
+        questionEl.textContent = q.q;
+        buttons.forEach((btn, i) => {
+            btn.textContent = q.options[i];
+            btn.disabled = false;
+        });
+        resultEl.textContent = "";
+        nextBtn.style.display = "none";
+    }
+
+    function checkAnswer(index) {
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (index === questions[current].answer) {
+            resultEl.textContent = "✅ Correct!";
+            resultEl.style.color = "green";
+        } else {
+            resultEl.textContent = "❌ Wrong!";
+            resultEl.style.color = "red";
+        }
+        nextBtn.style.display = "block";
+    }
+
+    function nextQuestion() {
+        current++;
+        if (current >= questions.length) {
+            questionEl.textContent = "🎉 You finished!";
+            document.querySelector(".options").style.display = "none";
+            nextBtn.style.display = "none";
+            resultEl.textContent = "Thanks for playing 😄";
+            return;
+        }
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
